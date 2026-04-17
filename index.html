@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión Académica</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Sistema de Gestión Académica</h1>
+        <nav>
+            <button class="tab-btn active" data-target="dashboard">Estadísticas</button>
+            <button class="tab-btn" data-target="estudiantes">Estudiantes</button>
+            <button class="tab-btn" data-target="cursos">Cursos</button>
+            <button class="tab-btn" data-target="inscripciones">Inscripciones</button>
+        </nav>
+    </header>
+
+    <main>
+        <section id="dashboard" class="tab-content active">
+            <h2>Dashboard</h2>
+            <div class="card" style="display: flex; gap: 2rem; flex-wrap: wrap;">
+                <div><h3>Total Estudiantes</h3><p id="stat-estudiantes" style="font-size: 2rem; color: #0059b3; font-weight: bold;">0</p></div>
+                <div><h3>Total Cursos</h3><p id="stat-cursos" style="font-size: 2rem; color: #0059b3; font-weight: bold;">0</p></div>
+                <div><h3>Inscripciones Activas</h3><p id="stat-inscripciones" style="font-size: 2rem; color: #0059b3; font-weight: bold;">0</p></div>
+            </div>
+        </section>
+
+        <section id="estudiantes" class="tab-content">
+            <h2>Gestión de Estudiantes</h2>
+            <div class="card">
+                <form id="form-estudiante">
+                    <div class="form-group"><label>Nombre Completo:</label><input type="text" id="est-nombre" required></div>
+                    <div class="form-group"><label>Correo:</label><input type="email" id="est-correo" required></div>
+                    <div class="form-group"><label>Edad:</label><input type="number" id="est-edad" min="15" max="100" required></div>
+                    <div class="form-group"><label>Carrera:</label><input type="text" id="est-carrera" required></div>
+                    <div class="form-group"><label>Estado:</label>
+                        <select id="est-estado"><option value="activo">Activo</option><option value="inactivo">Inactivo</option></select>
+                    </div>
+                    <button type="submit" class="btn-primary">Guardar Estudiante</button>
+                    <p id="est-error" class="error-msg"></p>
+                </form>
+            </div>
+            <div class="card">
+                <h3>Lista de Estudiantes</h3>
+                <input type="text" id="search-estudiante" placeholder="Buscar por nombre..." style="width: 100%; margin-bottom: 1rem;">
+                <table id="tabla-estudiantes">
+                    <thead><tr><th>ID</th><th>Nombre</th><th>Correo</th><th>Carrera</th><th>Estado</th><th>Acciones</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="cursos" class="tab-content">
+            <h2>Gestión de Cursos</h2>
+            <div class="card">
+                <form id="form-curso">
+                    <div class="form-group"><label>Nombre del Curso:</label><input type="text" id="cur-nombre" required></div>
+                    <div class="form-group"><label>Sigla:</label><input type="text" id="cur-sigla" required></div>
+                    <div class="form-group"><label>Docente:</label><input type="text" id="cur-docente" required></div>
+                    <div class="form-group"><label>Cupo Máximo:</label><input type="number" id="cur-cupo" min="1" required></div>
+                    <div class="form-group"><label>Estado:</label>
+                        <select id="cur-estado"><option value="disponible">Disponible</option><option value="cerrado">Cerrado</option></select>
+                    </div>
+                    <button type="submit" class="btn-primary">Guardar Curso</button>
+                    <p id="cur-error" class="error-msg"></p>
+                </form>
+            </div>
+            <div class="card">
+                <h3>Lista de Cursos</h3>
+                <input type="text" id="search-curso" placeholder="Buscar por nombre o sigla..." style="width: 100%; margin-bottom: 1rem;">
+                <table id="tabla-cursos">
+                    <thead><tr><th>Sigla</th><th>Nombre</th><th>Docente</th><th>Cupo</th><th>Estado</th><th>Acciones</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="inscripciones" class="tab-content">
+            <h2>Gestión de Inscripciones</h2>
+            <div class="card">
+                <form id="form-inscripcion">
+                    <div class="form-group"><label>Seleccionar Estudiante:</label><select id="ins-estudiante" required></select></div>
+                    <div class="form-group"><label>Seleccionar Curso:</label><select id="ins-curso" required></select></div>
+                    <button type="submit" class="btn-primary">Inscribir Alumno</button>
+                    <p id="ins-error" class="error-msg"></p>
+                </form>
+            </div>
+            <div class="card">
+                <h3>Registro de Inscripciones</h3>
+                <table id="tabla-inscripciones">
+                    <thead><tr><th>ID</th><th>Estudiante</th><th>Curso</th><th>Fecha</th><th>Estado</th><th>Acciones</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="dist/app.js"></script>
+</body>
+</html>
